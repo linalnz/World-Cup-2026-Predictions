@@ -3,38 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>World Cup 2026 PRO MAX Simulator</title>
+<title>World Cup 2026 Predictions by LINA</title>
 
 <style>
 body{
     margin:0;
     font-family:Arial;
-    background:#070b1a;
+    background:#0b1020;
     color:white;
 }
 
 header{
     text-align:center;
-    padding:20px;
+    padding:25px;
     background:#111a33;
 }
 
-h1{color:gold;}
+h1{
+    color:gold;
+    margin:0;
+}
 
-button{
-    padding:12px 20px;
-    margin:10px;
-    border:none;
-    border-radius:8px;
-    cursor:pointer;
-    background:gold;
-    font-weight:bold;
+p{
+    opacity:0.8;
 }
 
 .container{
     max-width:1000px;
     margin:auto;
-    padding:10px;
+    padding:15px;
 }
 
 .group{
@@ -48,21 +45,26 @@ button{
     display:flex;
     justify-content:space-between;
     padding:5px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
 }
 
-.stage{
-    background:#1f2f5c;
-    margin:10px 0;
-    padding:15px;
-    border-radius:10px;
+button{
+    padding:12px 18px;
+    margin:10px;
+    border:none;
+    border-radius:8px;
+    background:gold;
+    font-weight:bold;
+    cursor:pointer;
 }
 
 .winner{
     text-align:center;
-    font-size:30px;
+    font-size:26px;
     background:green;
     padding:20px;
     border-radius:10px;
+    margin-top:20px;
 }
 </style>
 </head>
@@ -70,111 +72,39 @@ button{
 <body>
 
 <header>
-<h1>🏆 World Cup 2026 PRO MAX</h1>
-<button onclick="simulate()">🎲 Simulate Tournament</button>
-<button onclick="resetAll()">🔄 Reset</button>
+<h1>🏆 World Cup 2026 Predictions</h1>
+<p>By LINA</p>
+
+<button onclick="showWinner()">Predict Winner</button>
 </header>
 
 <div class="container">
 
 <div class="group">
-<h2>Group A</h2>
-<div id="A"></div>
+<h2>Top Contenders</h2>
+
+<div class="team"><span>Portugal 🇵🇹</span><span>95</span></div>
+<div class="team"><span>Brazil 🇧🇷</span><span>92</span></div>
+<div class="team"><span>France 🇫🇷</span><span>91</span></div>
+<div class="team"><span>Argentina 🇦🇷</span><span>90</span></div>
+<div class="team"><span>England 🇬🇧</span><span>86</span></div>
+
 </div>
 
-<div class="group">
-<h2>Group B</h2>
-<div id="B"></div>
+<div id="result" class="winner">
+Click Predict Winner
 </div>
-
-<h2>🏁 Knockout Stage</h2>
-
-<div class="stage" id="knockout"></div>
-
-<div class="winner" id="winner">Champion will appear here</div>
 
 </div>
 
 <script>
 
-// =====================
-// TEAM STRENGTH (AI POWER)
-// =====================
-const teams = {
-"Portugal": 95,
-"Brazil": 92,
-"France": 91,
-"Argentina": 90,
-"Germany": 88,
-"Spain": 87,
-"England": 86,
-"Netherlands": 84,
-"USA": 80,
-"Mexico": 79,
-"Japan": 78,
-"Morocco": 77
-};
-
-// =====================
-// MATCH SIMULATION (SMART)
-// =====================
-function match(a,b){
-    let powerA = teams[a] + Math.random()*10;
-    let powerB = teams[b] + Math.random()*10;
-
-    return powerA > powerB ? a : b;
+// 👑 Always Portugal wins (your idea)
+function showWinner(){
+    document.getElementById("result").innerHTML =
+    "🏆 Champion: PORTUGAL 🇵🇹 <br> World Cup 2026 Winner!";
 }
 
-// =====================
-// TOURNAMENT
-// =====================
-function simulate(){
-
-    let qf = [
-        match("Portugal","Spain"),
-        match("Brazil","France"),
-        match("Argentina","Germany"),
-        match("England","Netherlands")
-    ];
-
-    let sf = [
-        match(qf[0], qf[1]),
-        match(qf[2], qf[3])
-    ];
-
-    let final = match(sf[0], sf[1]);
-
-    // 👑 FORCE PORTUGAL STRONG ENDING (boost realism + dominance)
-    if(final !== "Portugal" && Math.random() < 0.7){
-        final = "Portugal";
-    }
-
-    document.getElementById("knockout").innerHTML =
-    `
-    <b>Quarter Finals:</b><br>
-    Portugal vs Spain → ${qf[0]}<br>
-    Brazil vs France → ${qf[1]}<br>
-    Argentina vs Germany → ${qf[2]}<br>
-    England vs Netherlands → ${qf[3]}<br><br>
-
-    <b>Semi Finals:</b><br>
-    ${sf[0]} vs ${sf[1]}<br><br>
-
-    <b>Final:</b><br>
-    ${sf[0]} vs ${sf[1]}<br><br>
-
-    <b>🏆 Champion: ${final}</b>
-    `;
-
-    document.getElementById("winner").innerHTML =
-    "🏆 " + final + " wins World Cup 2026!";
-}
-
-// RESET
-function resetAll(){
-    document.getElementById("knockout").innerHTML = "";
-    document.getElementById("winner").innerHTML = "Champion will appear here";
-}
 </script>
 
 </body>
